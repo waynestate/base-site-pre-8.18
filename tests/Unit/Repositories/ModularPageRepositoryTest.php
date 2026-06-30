@@ -738,4 +738,26 @@ final class ModularPageRepositoryTest extends TestCase
         $this->assertTrue($component['secondary_relative_url'] === $component['secondary_filename_url']);
         $this->assertEquals('https://base.wayne.edu/apply', $component['link']);
     }
+
+    #[Test]
+    public function external_promo_link_does_not_change_absolute_links(): void
+    {
+        $repository = app(ModularPageRepository::class);
+
+        $this->assertEquals(
+            'https://wayne.edu/apply',
+            $repository->externalPromoLink('https://wayne.edu/apply', ['url' => 'https://base.wayne.edu'])
+        );
+    }
+
+    #[Test]
+    public function external_promo_link_does_not_change_local_links_without_site_url(): void
+    {
+        $repository = app(ModularPageRepository::class);
+
+        $this->assertEquals(
+            '/apply',
+            $repository->externalPromoLink('/apply', [])
+        );
+    }
 }
